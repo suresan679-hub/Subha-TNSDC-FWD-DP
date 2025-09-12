@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Digital Portfolio - Suba</title>
+  <meta name="description" content="A clean, responsive student digital portfolio with projects, skills, education and contact form." />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --white: #e6eef8;
+      --success: #16a34a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#071024 0%, #0b1530 100%);color:var(--white);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:1100px;margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);text-decoration:none}
+    nav a.primary{background:var(--glass);color:var(--white)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .headline{font-size:28px;margin:0 0 6px}
+    .sub{color:var(--muted);margin:0 0 16px}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);font-size:13px}
+
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{background:var(--glass);padding:12px;border-radius:12px;flex:1;text-align:center}
+    .stat h3{margin:0;font-size:18px}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));cursor:pointer}
+    .project h4{margin:0 0 8px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    .right-aside .profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+    .profile h2{margin:12px 0 6px}
+    .socials{display:flex;gap:8px;margin-top:8px}
+    .socials a{padding:8px;border-radius:8px;background:var(--glass);display:inline-block}
+
+    section{margin-top:22px}
+    h3.section-title{margin:0 0 12px;font-size:20px}
+
+    .edu-list, .contact-card{display:flex;flex-direction:column;gap:12px}
+    .edu-item{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+
+    footer{margin:32px 0;text-align:center;color:var(--muted)}
+
+    /* modal */
+    .modal-bg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal{width:90%;max-width:760px;background:var(--card);padding:20px;border-radius:14px}
+
+    /* responsive */
+    @media (max-width:920px){.hero{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}.right-aside{order:2}.avatar{width:56px;height:56px}}
+
+    /* accessibility focus */
+    a:focus,button:focus{outline:3px solid rgba(124,58,237,0.25);outline-offset:2px}
+
+    /* print */
+    @media print{body{background:white;color:black} .card{box-shadow:none;background:transparent} nav, .socials, .modal-bg{display:none} }
+
+    /* simple form styles */
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .toast{position:fixed;right:20px;bottom:20px;background:#0b1220;padding:12px 16px;border-radius:10px;color:var(--white);box-shadow:0 6px 18px rgba(2,6,23,0.55)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">Suba</div>
+        <div>
+          <div style="font-weight:700">Suba</div>
+          <div style="font-size:13px;color:var(--muted)">Student • Web Developer • Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="primary">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div>
+        <section class="card intro">
+          <h1 class="headline">Hi — I'm <span style="color:var(--accent)">Suba</span></h1>
+          <p class="sub">A student building web apps, games, and tools. Currently learning full-stack web development — HTML, CSS, JavaScript and some backend. I like clean UI and small, useful projects.</p>
+
+          <div class="skills">
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">React (learning)</div>
+            <div class="chip">Git</div>
+            <div class="chip">Figma</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><h3>6</h3><p>Projects</p></div>
+            <div class="stat"><h3>2</h3><p>Certificates</p></div>
+            <div class="stat"><h3>3</h3><p>Languages</p></div>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h3 class="section-title">Featured Projects</h3>
+          <div class="projects-grid card" id="projectsGrid">
+            <!-- Project cards inserted by JavaScript -->
+          </div>
+        </section>
+
+        <section id="about">
+          <h3 class="section-title">About Me</h3>
+          <div class="card">
+            <p style="color:var(--muted);margin:0">I am a student who loves building simple, well-designed web apps. I focus on learning fundamentals and shipping small projects that solve real problems — portfolio websites, small games, calculators, and utilities. I'm available for internships and small freelance work.</p>
+          </div>
+        </section>
+
+        <section id="education">
+          <h3 class="section-title">Education</h3>
+          <div class="edu-list">
+            <div class="edu-item card">
+              <strong>Siddharth Sivagana art and science College</strong>
+              <div style="color:var(--muted);font-size:13px">B.C.A — 2022 — Present</div>
+              <div style="margin-top:8px;color:var(--muted);font-size:14px">Relevant coursework: Data Structures, Web Development, DBMS</div>
+            </div>
+            <div class="edu-item card">
+              <strong>Fathima Higher Secondary</strong>
+              <div style="color:var(--muted);font-size:13px">Completed 12th — 2021</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h3 class="section-title">Contact</h3>
+          <div class="card contact-card">
+            <form id="contactForm">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" required placeholder="Your full name" />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Brief message"></textarea>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+                <button type="submit" class="btn">Send</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <aside class="right-aside">
+        <div class="card profile">
+          <div style="width:110px;height:110px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px">YN</div>
+          <h2>Suba</h2>
+          <div style="color:var(--muted);font-size:14px">Student • Web Developer</div>
+
+          <div style="margin-top:12px;width:100%">
+            <a class="btn" href="resume.pdf" download>Download Resume</a>
+          </div>
+
+          <div class="socials" style="margin-top:12px">
+            <a href="#" title="GitHub">GH</a>
+            <a href="#" title="LinkedIn">LI</a>
+            <a href="#" title="Twitter">TW</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px">Quick Info</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">Open to internships. Available remotely. Based in [City, Country].</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built by Your Name • <span id="year"></span>
+    </footer>
+  </div>
+
+  <!-- Modal for project details -->
+  <div class="modal-bg" id="modalBg" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <button id="closeModal" class="btn ghost" style="float:right">Close</button>
+      <h2 id="modalTitle">Project Title</h2>
+      <p id="modalDesc" style="color:var(--muted)"></p>
+      <div style="margin-top:12px">
+        <a id="modalLink" class="btn" href="#" target="_blank">View Project</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none">Message sent (demo)</div>
+
+  <script>
+    // Sample projects data - replace with your real projects
+    const projects = [
+      {id:1,title:'Portfolio Website',desc:'A responsive personal website built with HTML, CSS and JS. Includes projects, contact form and resume download.',link:'#'},
+      {id:2,title:'ToDo App',desc:'A small todo app with localStorage persistence and filter features.',link:'#'},
+      {id:3,title:'Calculator',desc:'A sleek calculator with keyboard support and history.',link:'#'},
+      {id:4,title:'Memory Game',desc:'A simple card matching game to practice DOM manipulation.',link:'#'},
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    function buildProjects(){
+      projects.forEach(p=>{
+        const el = document.createElement('div');
+        el.className='project';
+        el.tabIndex=0;
+        el.innerHTML = `<h4>${p.title}</h4><p>${p.desc}</p>`;
+        el.addEventListener('click',()=>openModal(p));
+        el.addEventListener('keypress',(e)=>{ if(e.key === 'Enter') openModal(p) });
+        projectsGrid.appendChild(el);
+      })
+    }
+
+    // Modal logic
+    const modalBg = document.getElementById('modalBg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalLink = document.getElementById('modalLink');
+    function openModal(p){
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalLink.href = p.link;
+      modalBg.style.display='flex';
+      modalBg.setAttribute('aria-hidden','false');
+    }
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    modalBg.addEventListener('click',(e)=>{ if(e.target === modalBg) closeModal(); });
+    function closeModal(){ modalBg.style.display='none'; modalBg.setAttribute('aria-hidden','true'); }
+
+    // Contact form (demo) - does not actually send email
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    contactForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      // Basic client-side validation
+      const name = formData.get('name').trim();
+      const email = formData.get('email').trim();
+      if(!name || !email){
+        showToast('Please fill name and email');
+        return;
+      }
+      // Demo behaviour: save message to localStorage and show toast
+      const messages = JSON.parse(localStorage.getItem('messages')||'[]');
+      messages.push({name,email,message:formData.get('message'),time:Date.now()});
+      localStorage.setItem('messages',JSON.stringify(messages));
+      contactForm.reset();
+      showToast('Message saved locally — demo only');
+    });
+    document.getElementById('clearBtn').addEventListener('click',()=>contactForm.reset());
+
+    function showToast(text){
+      toast.textContent = text; toast.style.display='block';
+      setTimeout(()=>toast.style.display='none',3000);
+    }
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // init
+    buildProjects();
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
